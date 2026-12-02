@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "reid_guard",
+      "front_man": "reid_guard_front",
+      "aliases": [
+        "reid_guard"
+      ],
+      "url": "reid_guard"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

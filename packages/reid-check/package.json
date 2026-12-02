@@ -1,0 +1,20 @@
+{
+  "name": "reid-check",
+  "version": "0.1.0",
+  "description": "Re-identification risk checks for agent requests and datasets. Pure ES modules, no dependencies.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  }
+}

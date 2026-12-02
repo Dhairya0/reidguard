@@ -1,0 +1,75 @@
+{
+  "brand": "Harbor Street Pharmacy",
+  "networks": [
+    {
+      "name": "pharmacy",
+      "front_man": "pharmacy_front",
+      "hocon": "./pharmacy.network.json",
+      "description": "Delivery areas, opening hours and what the pharmacy can do. Does not take orders in chat.",
+      "tags": [
+        "agentified-website",
+        "demo"
+      ],
+      "sample_queries": [
+        "Do you deliver to ZIP 02139?",
+        "What are your opening hours on Saturday?",
+        "Can I order my prescription in this chat?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "The pharmacy calls no partner sites. The clinic may call its delivery check through the bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "pharmacy",
+    "front_man": "pharmacy_front",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f7a5a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "pharmacy",
+        "front_man": "pharmacy_front",
+        "aliases": [
+          "pharmacy"
+        ],
+        "url": "pharmacy"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state",
+      "check_delivery_area"
+    ]
+  }
+}

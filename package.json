@@ -1,0 +1,15 @@
+{
+  "name": "reid-guard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "data": "node scripts/make_illustrative_census.mjs && node scripts/make_sample_data.mjs",
+    "vendor": "node -e \"require('fs').cpSync('packages/reid-check/src','site/vendor/reid-check',{recursive:true})\"",
+    "test": "node --test \"packages/reid-check/test/*.test.mjs\" \"site/tests/*.test.mjs\"",
+    "check": "node skill/scripts/build_network.mjs site/reid_guard.hocon --manifest site/agent-manifest.json --check",
+    "build": "node skill/scripts/build_network.mjs site/reid_guard.hocon --manifest site/agent-manifest.json"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

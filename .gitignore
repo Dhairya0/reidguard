@@ -1,0 +1,7 @@
+node_modules/
+.claude/
+.wrangler/
+*.log
+.env
+.env.*
+!.env.example

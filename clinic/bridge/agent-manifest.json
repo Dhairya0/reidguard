@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "clinic"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

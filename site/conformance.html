@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conformance · ReID Guard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="conformance.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <p class="kicker"><span>Open agentic web</span> <span>MVP profile 0.3, section 6</span></p>
+    <h1>Conformance</h1>
+    <p class="dek">The spec says an implementation is interoperable when it can show seven things. This page runs the checks a browser can run on its own, and lists the rest as steps to repeat by hand. Nothing is marked passing without a result.</p>
+    <p><a href="index.html">Back to the checks</a></p>
+  </header>
+
+  <main>
+    <section class="sec-block">
+      <header class="sec-head">
+        <span class="sec-num">§</span>
+        <h2>Run the checks</h2>
+        <p class="sec-lede">Peer addresses are read from this site's own manifest and the partner sites you list below. Run the peer check with the partner sites running.</p>
+      </header>
+      <div class="bench-actions"><button type="button" id="run">Run the automatic checks</button></div>
+      <ol id="results" class="conf" aria-live="polite"></ol>
+    </section>
+  </main>
+</body>
+</html>

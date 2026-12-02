@@ -1,0 +1,79 @@
+{
+  "brand": "ReID Guard",
+  "networks": [
+    {
+      "name": "reid_guard",
+      "front_man": "reid_guard_front",
+      "hocon": "./reid_guard.network.json",
+      "description": "Checks whether facts an agent is about to share could identify a person, and red-teams a dataset loaded in your browser.",
+      "tags": ["agentified-website", "privacy", "re-identification", "callable-by-peers"],
+      "sample_queries": [
+        "Is it safe to tell a pharmacy: 34, female, ZIP 02139, discharged 3 December?",
+        "Load the sample dataset and tell me how many patients can be re-identified.",
+        "Fix the dataset until fewer than 1% of records can be re-identified.",
+        "Can you tell me who patient P00042 is?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "ReID Guard calls no partner sites. Other sites may call its check_disclosure and get_coverage reads."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "reid_guard",
+    "front_man": "reid_guard_front",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f4e79"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "reid_guard",
+        "front_man": "reid_guard_front",
+        "aliases": ["reid_guard"],
+        "url": "reid_guard"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state",
+      "get_coverage",
+      "check_disclosure",
+      "load_sample_dataset",
+      "profile_dataset",
+      "find_quasi_identifiers",
+      "run_attack",
+      "apply_remediation",
+      "undo_remediation",
+      "release_dataset"
+    ]
+  }
+}

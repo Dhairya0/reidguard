@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReID Guard</title>
+  <meta name="description" content="A sentence can name nobody and still find somebody. Build one and see how many real people it could describe. Runs in your browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="site.js"></script>
+  <script type="module" src="ui.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <p class="kicker"><span>Open agentic web</span> <span>field lab no. 1</span></p>
+    <h1>ReID <em>Guard</em></h1>
+    <p class="dek">A sentence can name nobody and still find somebody. Build one below and see how many real people it could describe.</p>
+    <p class="notice"><strong>Made-up patients.</strong> The census counts are illustrative until replaced with real ACS data. Nothing you type leaves this page unless you ask the assistant.</p>
+  </header>
+
+  <main>
+    <!-- 01 -->
+    <section class="sec-block" aria-labelledby="h-compose">
+      <header class="sec-head">
+        <span class="sec-num">01</span>
+        <h2 id="h-compose">Compose a sentence</h2>
+        <p class="sec-lede">Each blank is a fact. Leave any blank empty, and the check ignores it.</p>
+      </header>
+
+      <form id="sentence" class="sentence" autocomplete="off">
+        <p class="line">
+          A
+          <select name="sex" class="blank" aria-label="Sex">
+            <option value="">person</option>
+            <option value="F">woman</option>
+            <option value="M">man</option>
+          </select>
+          aged
+          <input name="age" class="blank num" type="number" min="0" max="115" step="1" placeholder="__" aria-label="Age in years">
+          living in ZIP
+          <input name="zip" class="blank num zip" inputmode="numeric" maxlength="5" placeholder="_____" aria-label="ZIP code">
+          <span class="date-part">
+            was discharged on
+            <input name="eventDate" class="blank date" type="date" aria-label="Event date">
+          </span>.
+        </p>
+        <div class="controls">
+          <label class="check"><input type="checkbox" name="withDate" checked> include the date</label>
+          <label>Target
+            <select name="target">
+              <option value="50" selected>50 people</option>
+              <option value="200">200 people</option>
+              <option value="1000">1,000 people</option>
+            </select>
+          </label>
+        </div>
+        <p id="sentence-error" class="warn" role="alert" hidden></p>
+      </form>
+
+      <div id="verdict" class="verdict" aria-live="polite"></div>
+
+      <div class="duo">
+        <figure class="pyramid" id="pyramid" aria-label="Population pyramid for the ZIP"></figure>
+        <div class="ladder" id="ladder" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="sec-block" aria-labelledby="h-bench">
+      <header class="sec-head">
+        <span class="sec-num">02</span>
+        <h2 id="h-bench">Test a dataset</h2>
+        <p class="sec-lede">A hospital releases a file with names removed. An attacker holds a public-style roll with birth dates, sex and ZIP codes. Can the roll single out patients in the file?</p>
+      </header>
+
+      <ol class="steps" id="steps" aria-label="Progress">
+        <li data-step="load"><span>1</span> Load</li>
+        <li data-step="profile"><span>2</span> Profile</li>
+        <li data-step="attack"><span>3</span> Attack</li>
+        <li data-step="fix"><span>4</span> Fix</li>
+        <li data-step="release"><span>5</span> Release</li>
+      </ol>
+
+      <div class="bench-actions">
+        <button type="button" id="btn-load">Load the sample</button>
+        <button type="button" id="btn-find" class="ghost">Find weak column sets</button>
+        <button type="button" id="btn-attack">Run the attack</button>
+        <button type="button" id="btn-fix" class="ghost">Apply the fix</button>
+        <button type="button" id="btn-undo" class="ghost">Undo</button>
+        <button type="button" id="btn-release">Release the file</button>
+      </div>
+      <p id="dataset-status" class="status" role="status"></p>
+      <div id="bench" class="bench" aria-live="polite"></div>
+    </section>
+
+    <!-- 03 -->
+    <section class="sec-block" aria-labelledby="h-cover">
+      <header class="sec-head">
+        <span class="sec-num">03</span>
+        <h2 id="h-cover">What the checks can see</h2>
+      </header>
+      <div id="coverage" class="coverage"></div>
+    </section>
+
+    <!-- 04 -->
+    <section class="sec-block" id="assistant" aria-labelledby="assistant-heading">
+      <header class="sec-head">
+        <span class="sec-num">04</span>
+        <h2 id="assistant-heading">Ask the assistant</h2>
+        <p class="sec-lede">The same checks, in plain words. Your messages and this page's data go to the provider you choose below. Anything irreversible asks you first.</p>
+      </header>
+      <p id="assistant-status" class="status" role="status">Connecting the assistant…</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>ReID Guard estimates. It never says a person is safe. Counts assume independent facts and uniform event dates. Do not use these numbers to make a release decision until the census table is real.</p>
+  </footer>
+
+  <dialog id="confirm" class="confirm">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <div class="confirm-actions">
+        <button value="cancel" class="ghost">Not yet</button>
+        <button value="ok" id="confirm-ok">Go ahead</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

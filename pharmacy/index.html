@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harbor Street Pharmacy</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="mount.js"></script>
+</head>
+<body>
+  <header class="shop">
+    <p class="brand">Harbor Street Pharmacy</p>
+    <p class="sub">Prescriptions, deliveries and a friendly counter. Demo site for ReID Guard, with made-up details.</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Opening hours</h2>
+      <p>Mon to Fri 8:00 to 20:00 · Sat 9:00 to 17:00 · closed Sunday</p>
+    </section>
+
+    <section class="panel">
+      <h2>Delivery areas</h2>
+      <table>
+        <thead><tr><th>Area</th><th>ZIP prefix</th><th>Usually arrives</th></tr></thead>
+        <tbody>
+          <tr><td>Cambridge, Boston North</td><td>021xx</td><td>Next day</td></tr>
+          <tr><td>Boston Downtown</td><td>022xx</td><td>Next day</td></tr>
+          <tr><td>Lexington, Waltham</td><td>024xx</td><td>2 days</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Other areas: collect at the counter.</p>
+    </section>
+
+    <section class="panel" id="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the pharmacy assistant</h2>
+      <p id="assistant-status" role="status">Connecting the assistant…</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harbor Health Clinic</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="mount.js"></script>
+</head>
+<body>
+  <header class="shop">
+    <p class="brand">Harbor Health Clinic</p>
+    <p class="sub">Demo site for ReID Guard, with made-up details. It asks ReID Guard before it sends a pharmacy anything about a patient.</p>
+  </header>
+  <main>
+    <section class="panel">
+      <h2>Clinic hours</h2>
+      <p>Mon to Fri 8:30 to 17:30. Closed weekends and bank holidays.</p>
+    </section>
+    <section class="panel">
+      <h2>What we offer</h2>
+      <p>Repeat prescriptions, blood pressure checks and vaccines.</p>
+    </section>
+    <section class="panel" id="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the clinic assistant</h2>
+      <p id="assistant-status" role="status">Connecting the assistant…</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
