@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ReID Guard</title>
   <meta name="description" content="A sentence can name nobody and still find somebody. Build one and see how many real people it could describe. Runs in your browser.">
+  <!-- Restrictive page policy (spec section 4 and 5). Peer origins are listed for the local demo; update them when the sites are hosted. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.otari.ai https://openrouter.ai http://localhost:8081; frame-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -18,7 +20,7 @@
     <p class="kicker"><span>Open agentic web</span> <span>field lab no. 1</span></p>
     <h1>ReID <em>Guard</em></h1>
     <p class="dek">A sentence can name nobody and still find somebody. Build one below and see how many real people it could describe.</p>
-    <p class="notice"><strong>Made-up patients.</strong> The census counts are illustrative until replaced with real ACS data. Nothing you type leaves this page unless you ask the assistant.</p>
+    <p class="notice"><strong>Made-up patients.</strong> The census counts are Census Bureau ACS 2022 estimates. Nothing you type leaves this page unless you ask the assistant.</p>
   </header>
 
   <main>
@@ -125,7 +127,7 @@
   </main>
 
   <footer class="foot">
-    <p>ReID Guard estimates. It never says a person is safe. Counts assume independent facts and uniform event dates. Do not use these numbers to make a release decision until the census table is real.</p>
+    <p>ReID Guard estimates. It never says a person is safe. Counts assume independent facts and uniform event dates, and ACS figures carry margins of error that the page does not show. Do not use these numbers alone for a release decision.</p>
   </footer>
 
   <dialog id="confirm" class="confirm">

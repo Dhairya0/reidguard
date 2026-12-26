@@ -48,8 +48,15 @@ async function fetchAll() {
     const key = process.env.CENSUS_KEY ? `&key=${encodeURIComponent(process.env.CENSUS_KEY)}` : "";
     const url = `${API}?get=NAME,${chunk.join(",")}&for=zip%20code%20tabulation%20area:*${key}`;
     const response = await fetch(url, { redirect: "follow" });
-    if (!response.ok) throw new Error(`Census API answered ${response.status} for ${url}`);
-    const [header, ...body] = await response.json();
+    // The URL holds CENSUS_KEY, so it is never printed.
+    if (!response.ok) throw new Error(`Census API answered ${response.status}. Check CENSUS_KEY.`);
+    const text = await response.text();
+    if (!text.trimStart().startsWith("[")) {
+      // The API answers with an HTML error page for a missing or inactive key.
+      const plain = text.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 200);
+      throw new Error(`The Census API did not return data. Check CENSUS_KEY (a new key can take a few minutes to activate). Response: ${plain}`);
+    }
+    const [header, ...body] = JSON.parse(text);
     for (const line of body) {
       const zip = line[header.indexOf("zip code tabulation area")];
       rows[zip] ??= {};

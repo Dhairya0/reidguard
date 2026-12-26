@@ -22,7 +22,7 @@ const LAST = ["Smith", "Garcia", "Nguyen", "Brown", "Patel", "Kim", "Okafor", "M
   "Chen", "Haddad", "Johnson", "Lee", "Walsh", "Ortiz", "Novak", "Dubois", "Khan", "Moore"];
 const DIAGNOSES = ["hypertension", "type 2 diabetes", "asthma", "pneumonia", "fracture", "migraine", "anemia"];
 
-const census = JSON.parse(readFileSync("data/census_ma_illustrative.json", "utf8"));
+const census = JSON.parse(readFileSync("data/census_ma.json", "utf8"));
 const rng = mulberry32(42);
 
 // Build a cumulative table of (zip, sex, band) weights so sampling follows the census shape.

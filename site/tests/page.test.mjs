@@ -10,7 +10,7 @@ const dataFile = (name) => readFileSync(fileURLToPath(new URL(`../data/${name}`,
 function loadedPage() {
   const page = new ReidPage();
   page.setReference({
-    census: JSON.parse(dataFile("census_ma_illustrative.json")),
+    census: JSON.parse(dataFile("census_ma.json")),
     auxCsv: dataFile("aux_roll.csv"),
     truth: JSON.parse(dataFile("sample_truth.json")),
   });

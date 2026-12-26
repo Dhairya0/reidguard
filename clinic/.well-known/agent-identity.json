@@ -1,0 +1,20 @@
+{
+  "protocol": "agent-identity/1",
+  "publisher": "ReID Guard demo publisher",
+  "key_id": "rg-7dbb47ca1488",
+  "public_key": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "ztf1QFzv8a-7ygWwsniQ_3GYy9qXHCMVHCB8gRLFowY",
+    "y": "xTaxW6UkLbfQCEDTghfGFwg99zNDx2f7cQfpVFMSkY8"
+  },
+  "agents": [
+    "clinic_front"
+  ],
+  "files": {
+    "agent-manifest.json": "204b9761601455b8524aaac1014cfe383c477f0c3b0d9373de0a71921e130f11",
+    "clinic.network.json": "27af8c5b8e7687c229fa57ebf94410b8de71a7d9bdde56488ba72a19c3488276",
+    "links.json": "58beb17a2e30fee23760f1301760a4be96b32b5c1ba72c8d89a93c95c3681a37"
+  },
+  "signature": "P/8crELNzqzMQ32a1Y1ZAmoyBE5YorR9RlFIO54eV6+5QfSpKW3iE4vtHQse2KJ9jwVGQM7pOu+BOnOeMsVnug=="
+}

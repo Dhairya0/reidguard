@@ -164,7 +164,7 @@ function renderPyramid(facts) {
       <text x="${mid + 22}" y="16" font-family="IBM Plex Mono, monospace" font-size="11" fill="#4d473c">MEN</text>
       ${bars.join("")}
     </svg>
-    <p class="note" style="font-size:15px;color:#4d473c;margin:8px 0 0">Illustrative counts, five-year bands.${esc(ageNote)}</p>`;
+    <p class="note" style="font-size:15px;color:#4d473c;margin:8px 0 0">ACS 2022 counts, five-year bands.${esc(ageNote)}</p>`;
 }
 
 form.addEventListener("input", scheduleVerdict);

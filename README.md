@@ -10,6 +10,10 @@ An open agentic website that tells you how many real people could match the fact
 | `site/` | The website: the page, the agent network (`reid_guard.hocon`, built to `reid_guard.network.json`), the site actions, the action bridge other sites call, and the browser runtime. |
 | `site/data/` | Census table, synthetic patients, synthetic auxiliary roll, and the truth map used to score the demo attack. |
 | `scripts/` | Data builders: illustrative census, synthetic sample data, and the real ACS census builder. |
+| `clinic/` | Harbor Health Clinic: a peer site. Its assistant asks ReID Guard for a privacy check, then asks the pharmacy. |
+| `pharmacy/` | Harbor Street Pharmacy: a peer site. It shares one read action, the delivery check, with the clinic only. |
+| `site/conformance.html` | Runs the three automatic spec checks and lists the four manual ones. |
+| `TESTING.md` | Step-by-step sheet for the four manual checks. Record results there. |
 | `skill/` | The agentify-website skill's build, serve and partner-check scripts, with the runtime and templates they need. Copied unchanged from the challenge repo. |
 
 ## Run it
@@ -36,12 +40,10 @@ node skill/scripts/check_partner.mjs http://localhost:8080/reid_guard --origin h
 - **Red Team.** Profiles the dataset, ranks quasi-identifier sets by uniqueness, links released rows to the auxiliary roll on dob, sex and ZIP, and searches generalization and suppression for the least loss that brings the re-identification rate to the target.
 - **Guard.** Every result that leaves the page or the bridge passes `aggregatesOnly()`. It blocks any direct-identifier value and any whole row. The release file drops names and patient IDs.
 
-## Data: read this before using any number
+## Data
 
-- `site/data/census_ma_illustrative.json` is **generated, not measured**. Its `meta.status` says so, and every disclosure result repeats it. Do not use its counts for a decision.
-- To use real counts, run `node scripts/build_census.mjs --year 2022` with internet access, copy the output into `site/data/`, and point `loadSample()` in `site/script.js` and the bridge at it. **This script is written but was not run here**: the API redirected in the build environment, so the output format is untested.
-- `site/data/sample_patients.csv` and `aux_roll.csv` are synthetic, from `scripts/make_sample_data.mjs`. The auxiliary roll overlaps 70% of the patients by construction, so a naive attack's ceiling is about 70%. The demo result (about 69%) reflects that setup, not a real population.
-- The utility score is a proxy: one minus the average of dropped-row share and generalization loss. It is not a model-based utility, and the page says so.
+- `site/data/census_ma.json` holds Census Bureau ACS 2022 5-year estimates (Table B01001, by ZIP code tabulation area), built by `scripts/build_census.mjs` with a free key. It covers 539 Massachusetts ZCTAs and totals about 6.98 million people. Margins of error are not included.
+- `site/data/census_ma_illustrative.json` was removed from the site. `data/census_ma_illustrative.json` remains, and it's only for offline rebuilds.
 
 ## Limits
 
@@ -61,7 +63,7 @@ Output is deterministic (seeded), so the same files come out every time.
 
 ## License
 
-To be set before submission. The challenge asks for open source; choose a licence and add it here.
+MIT. See [LICENSE](LICENSE). The copied runtime is Apache-2.0 (see the Licences section above).
 
 ## Licences
 

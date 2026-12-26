@@ -248,7 +248,7 @@ export async function loadSample(base) {
     return response;
   };
   const [census, auxCsv, truth, sampleCsv] = await Promise.all([
-    get("data/census_ma_illustrative.json").then((r) => r.json()),
+    get("data/census_ma.json").then((r) => r.json()),
     get("data/aux_roll.csv").then((r) => r.text()),
     get("data/sample_truth.json").then((r) => r.json()),
     get("data/sample_patients.csv").then((r) => r.text()),

@@ -5,6 +5,30 @@ const PEERS = [
   { name: "Harbor Street Pharmacy network", url: "http://[::1]:8083/pharmacy.network.json" },
 ];
 
+import { signedMessage } from "./identity.js";
+
+const toHex = (buffer) => [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, "0")).join("");
+
+// Extension to the spec, not one of its seven checks: the publisher's signed identity.
+// It recomputes each signed file's hash in the browser, then verifies the ECDSA signature.
+async function checkIdentity() {
+  const identity = await fetchJson(".well-known/agent-identity.json");
+  const files = {};
+  for (const [path, expected] of Object.entries(identity.files)) {
+    const response = await fetch(path, { cache: "no-store" });
+    if (!response.ok) throw new Error(`${path} answered ${response.status}`);
+    const hash = toHex(await crypto.subtle.digest("SHA-256", await response.arrayBuffer()));
+    if (hash !== expected) throw new Error(`${path} changed since it was signed`);
+    files[path] = hash;
+  }
+  const key = await crypto.subtle.importKey("jwk", identity.public_key, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
+  const message = new TextEncoder().encode(signedMessage({ publisher: identity.publisher, keyId: identity.key_id, files }));
+  const signature = Uint8Array.from(atob(identity.signature), (c) => c.charCodeAt(0));
+  const valid = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, key, signature, message);
+  if (!valid) throw new Error("The signature does not match the signed files.");
+  return identity;
+}
+
 const MANUAL = [
   { n: 2, title: "Default router and BYOK path", steps: "Run the chat with the visitor's key, then with the default router, and confirm both answer." },
   { n: 5, title: "The user's key never reaches a second site", steps: "Open the browser's Network panel while the clinic asks ReID Guard. No request to the other origin may carry an Authorization header or the key." },
@@ -56,6 +80,13 @@ async function runAutomatic() {
     }
   } catch (error) {
     row(1, "Network could not be read", "fail", error.message);
+  }
+  try {
+    const identity = await checkIdentity();
+    row("Extension", `Signed agent identity (${identity.publisher}, key ${identity.key_id})`, "pass",
+      `Hashes of ${Object.keys(identity.files).length} files match and the ECDSA P-256 signature verifies. Agents: ${identity.agents.join(", ")}.`);
+  } catch (error) {
+    row("Extension", "Signed agent identity", "fail", error.message);
   }
   for (const item of MANUAL) {
     row(item.n, item.title, "manual", item.steps);

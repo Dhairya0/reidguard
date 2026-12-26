@@ -6,7 +6,7 @@
 // may read the page or change it when it loads.
 import { CensusSource, checkDisclosure, aggregatesOnly } from "../vendor/reid-check/index.js";
 
-const CENSUS_URL = new URL("../data/census_ma_illustrative.json", import.meta.url).href;
+const CENSUS_URL = new URL("../data/census_ma.json", import.meta.url).href;
 let censusPromise = null;
 
 /** Load the census table once per frame. */

@@ -1,0 +1,22 @@
+{
+  "protocol": "agent-identity/1",
+  "publisher": "ReID Guard demo publisher",
+  "key_id": "rg-7dbb47ca1488",
+  "public_key": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "ztf1QFzv8a-7ygWwsniQ_3GYy9qXHCMVHCB8gRLFowY",
+    "y": "xTaxW6UkLbfQCEDTghfGFwg99zNDx2f7cQfpVFMSkY8"
+  },
+  "agents": [
+    "reid_guard_front",
+    "disclosure_checker",
+    "red_team"
+  ],
+  "files": {
+    "agent-manifest.json": "1138325d53eddba5f96519763fad5c49d9b2ea395fa56d3104418d569c32bc35",
+    "reid_guard.network.json": "91f913e50f27e97e60c2454d12a6ef65e4b508df2c668e23dde30fbce1991888",
+    "links.json": "c5a5149eb8460a3b3e5f086339f19e694c58cb9076e1d909de3a33c2b24f03ef"
+  },
+  "signature": "bUQZzapmgqgzJB4gtzmrRyoOnaducNFg46gRdbhl5MzclBFA2Ta+cjURGQJv2KuQUN9COx5e+srS6lxF4J169A=="
+}

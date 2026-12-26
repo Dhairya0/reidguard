@@ -1,0 +1,20 @@
+{
+  "protocol": "agent-identity/1",
+  "publisher": "ReID Guard demo publisher",
+  "key_id": "rg-7dbb47ca1488",
+  "public_key": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "ztf1QFzv8a-7ygWwsniQ_3GYy9qXHCMVHCB8gRLFowY",
+    "y": "xTaxW6UkLbfQCEDTghfGFwg99zNDx2f7cQfpVFMSkY8"
+  },
+  "agents": [
+    "pharmacy_front"
+  ],
+  "files": {
+    "agent-manifest.json": "19952e922c29000513e00281db886fa4bfdbf22aec12b7812ed1c6e52a086e69",
+    "pharmacy.network.json": "315c067bb595cb8e04fb1d059105579cb53afec12702a5d5e81b2ae04249b475",
+    "links.json": "c177987ecb6e53286408aea1fec552e3e1de3398b2e4bfc68f643f3e8dd54bf5"
+  },
+  "signature": "eJNpdMfzBcFGVhH2/FWgDC6cdI7qRGG3OPEI9Db2ySmtUBWuDjvF2C8MFFbM5iQNK6GPEKV+sWi9s2W1CX/JDQ=="
+}
